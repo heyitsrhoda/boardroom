@@ -118,7 +118,7 @@ function home() {
     <div><b>2</b>The board asks a few quick questions, then five advisors, each a different AI, debate it.</div>
     <div><b>3</b>Get a clear verdict, the reasons on both sides and a 3-step plan.</div></div></section>
 
-  <section class="sec"><h3>Meet your board</h3><div class="meet">${ADV.map(a => `<div class="mc">${av(a)}<h4>${a.role}</h4><span class="pill">${aiMap[a.role]}</span><p>${a.line}</p></div>`).join('')}</div></section>
+  <section class="sec"><h3>Meet your board</h3><div class="meet">${ADV.map(a => `<div class="mc">${av(a)}<h4>${a.role}</h4><p>${a.line}</p></div>`).join('')}</div></section>
 
   <section class="tag"><h3>Five leading AIs on one board, for one subscription.</h3><p>You choose which AI powers each advisor.</p></section>
   <footer class="site">Boardroom — every small business deserves a board. Your board. Your call.${config.contact ? ` <a href="mailto:${esc(config.contact)}">${esc(config.contact)}</a>` : ''}<br>© ${new Date().getFullYear()} Boardroom</footer>
