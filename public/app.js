@@ -161,7 +161,7 @@ function render() {
   if (!c) {
     view.innerHTML = home();
     $('#htitle').textContent = 'My Board';
-    $('#hsub').textContent = ADV.map(a => a.short).join(' · ');
+    $('#hsub').textContent = 'Your board. Your call.';
     $('#foot').hidden = true;
     $('#topask').hidden = false;
     return;
