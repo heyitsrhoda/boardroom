@@ -94,7 +94,8 @@ const SEATS = [['mk', 170, 125], ['fi', 290, 125], ['cv', 170, 355], ['re', 290,
 function home() {
   return `<div class="wrap">
   <section class="hero"><div><h2>Big decisions?<br>Ask your board.</h2>
-    <p>Five AI advisors weigh in on your business decision. You make the call.</p>
+    <p>Five AI advisors weigh in on your business decision.</p>
+    <p class="motto">Your board. Your call.</p>
     <button class="btn" type="button" data-go="ask">Ask the Board</button></div>
     <div class="htab"><svg viewBox="95 50 370 380" role="img" aria-label="Your board: five advisors around one table">
       <rect x="120" y="200" width="220" height="80" rx="40" fill="#E9B062"/>
