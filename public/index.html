@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Boardroom — ask your board of AI advisors</title>
+<meta name="description" content="Five AI advisors, each powered by a different AI, weigh in on your business decision. You make the call.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="lg" viewBox="0 0 48 48">
+    <rect width="48" height="48" rx="12" fill="#271C12"/>
+    <rect x="12" y="20" width="22" height="8" rx="4" fill="#E9B062"/>
+    <circle cx="17" cy="12.5" r="3.6" fill="#C66A2F"/>
+    <circle cx="29" cy="12.5" r="3.6" fill="#3F7F57"/>
+    <circle cx="17" cy="35.5" r="3.6" fill="#7A4E8C"/>
+    <circle cx="29" cy="35.5" r="3.6" fill="#2F6699"/>
+    <circle cx="40" cy="24" r="3.6" fill="#B23A3A"/>
+  </symbol>
+</svg>
+
+<div class="app">
+  <aside class="side" id="side" aria-label="Sidebar">
+    <div class="brand"><svg class="logo" aria-hidden="true"><use href="#lg"/></svg><span>Boardroom</span></div>
+    <button class="newb" id="newb" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New decision</button>
+    <div class="scroll">
+      <div class="lab">Past decisions</div>
+      <label class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" placeholder="Search decisions" aria-label="Search decisions"></label>
+      <div id="hist"></div>
+      <div class="lab">Your board</div>
+      <div id="board"></div>
+      <button class="link" id="aireset" type="button">Reset to recommended</button>
+      <p class="toast" id="toast" role="status" aria-live="polite"></p>
+    </div>
+    <nav class="sfoot"><button class="plain" id="howb" type="button">How it works</button><a class="plain" id="contact" hidden>Contact</a></nav>
+    <div class="me" id="me"></div>
+  </aside>
+  <div class="shade" id="shade"></div>
+
+  <main>
+    <header class="top">
+      <button class="menu" id="menu" type="button" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <svg class="logo" aria-hidden="true"><use href="#lg"/></svg>
+      <div class="ti"><h1 id="htitle">My Board</h1><small id="hsub"></small></div>
+      <button class="btn sm" id="topask" type="button">Ask the Board</button>
+    </header>
+    <div class="view" id="view"></div>
+    <div class="foot" id="foot" hidden>
+      <form class="comp" id="comp">
+        <textarea id="msg" rows="1" placeholder="Ask the board a follow-up question…" aria-label="Message your board"></textarea>
+        <button type="button" class="ghost" id="skipb" hidden>Skip, just decide</button>
+        <button class="send" id="sendb" aria-label="Send"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </form>
+    </div>
+  </main>
+</div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

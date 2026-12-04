@@ -1,0 +1,13 @@
+{
+  "name": "boardroom",
+  "version": "1.0.0",
+  "description": "Five AI advisors, each powered by a different AI, weigh in on your small business decision.",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "license": "MIT"
+}
