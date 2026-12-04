@@ -40,13 +40,32 @@ const openSet = new Set(), seen = new Set();
 const chat = () => chats.find(c => c.id === cur);
 const rise = (m, k) => { const key = cur + m.at + k; const r = live && !seen.has(key); seen.add(key); return r ? ' rise' : ''; };
 
+// Preview mode: with no server (or no API key) the board gives sample answers, clearly labelled.
+let demo = false;
 fetch('/api/config').then(r => r.json()).then(c => {
-  config = c;
+  config = c; demo = !c.ready;
   if (c.contact) { const a = $('#contact'); a.href = 'mailto:' + c.contact; a.hidden = false; }
   render();
-}).catch(() => {});
+}).catch(() => { demo = true; render(); });
+
+const SAMPLE = {
+  'Marketing Advisor': ['Frame it as a better product, not a higher price.', 'Pair the change with something people can see, like a new name or a sign about your ingredients. Customers accept about a 10–20% rise when they understand why.'],
+  'Finance Advisor': ['The math works if you keep at least 80% of sales.', 'Say you sell 120 a day: a $1 rise is about $120 more a day before any drop-off. Even if 15% of buyers stop, you still come out ahead each month.'],
+  'Customer Voice': ['I’d grumble, but I’d still come back.', 'If it still tastes this good I’ll pay a bit more. Just don’t surprise me at the register: tell me first.'],
+  'Challenger': ['What if your regulars quietly go elsewhere?', 'Nobody complains, they just stop coming. Watch your morning regulars for two weeks before you call this a win.'],
+  'Researcher': ['Similar shops charge about $4.50 to $5.50.', 'Comparable independent shops in big cities usually price their signature item about 10–25% above chains, and most raise prices in small steps.'],
+};
+async function fake(path, b) {
+  await wait(path === 'advisor' ? 700 + Math.random() * 900 : 700);
+  if (path === 'clarify') return { questions: ['Roughly how many do you sell on a typical day?', 'What do the closest competitors charge?'] };
+  if (path === 'advisor') { const [headline, answer] = SAMPLE[b.role]; return { headline, answer, sources: [] }; }
+  if (path === 'rebuttal') { const t = b.answers.find(a => a.role === 'Finance Advisor')?.role || b.answers[0].role; return { target: t, rebuttal: 'That number assumes nobody walks away. If your best regulars leave, you lose more than the price rise brings in.' }; }
+  if (path === 'response') return { text: 'Fair. So start smaller, track sales daily for two weeks, and only go further if they hold.' };
+  if (path === 'verdict') return { verdict: 'Yes with changes', confidence: 72, summary: 'Go ahead, but in a smaller step and with a clear reason customers can see.', pros: ['Covers rising costs', 'Customers value quality'], cons: ['Regulars may drift away', 'Competitors are cheaper'], plan: ['Raise the price by half the amount first', 'Tell customers why with a small sign', 'Review daily sales after two weeks'], note: 'You care about doing this right, and that shows.' };
+}
 
 async function api(path, body) {
+  if (demo) return fake(path, body);
   const r = await fetch('/api/' + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   const j = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(j.error || 'Something went wrong. Try again.');
@@ -146,7 +165,7 @@ function render() {
     $('#topask').hidden = false;
     return;
   }
-  let h = '<div class="thread">', last = '';
+  let h = `<div class="thread">${demo ? '<p class="demo">Preview: these are sample answers. The real AIs answer when Boardroom runs with an OpenRouter key.</p>' : ''}`, last = '';
   c.messages.forEach((m, i) => { const d = dayLabel(m.at || Date.now()); if (d !== last) { h += `<div class="day">${d}</div>`; last = d; } h += renderMsg(m, i); });
   view.innerHTML = h + '</div>';
   view.scrollTop = view.scrollHeight;
